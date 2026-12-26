@@ -22,5 +22,12 @@ export function normalizeContract(operation, legacyResult) {
     };
   }
 
+    if (operation === 'delete') {
+    return {
+      status: 204,
+      headers: {},
+    };
+  }
+
   return legacyResult;
 }

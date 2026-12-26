@@ -25,6 +25,13 @@ export function createServer() {
         return;
       }
 
+            if (request.method === 'DELETE' && url.pathname === '/api/clues/clue-1') {
+        const descriptor = normalizeContract('delete');
+        response.writeHead(descriptor.status, descriptor.headers);
+        response.end();
+        return;
+      }
+
       let operation;
       let input;
       if (request.method === 'GET' && url.pathname === '/api/clues') {
