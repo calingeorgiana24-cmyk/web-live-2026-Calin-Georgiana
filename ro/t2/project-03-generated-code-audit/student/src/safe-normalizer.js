@@ -1,3 +1,11 @@
+function isValidCalendarDate(value) {
+  const datePart = value.slice(0, 10);
+  const date = new Date(`${datePart}T00:00:00Z`);
+
+  return Number.isFinite(date.getTime()) &&
+    date.toISOString().slice(0, 10) === datePart;
+}
+
 export function normalizeEvents(events) {
   if (!Array.isArray(events)) {
     throw new TypeError('events trebuie să fie un tablou');
@@ -27,6 +35,7 @@ export function normalizeEvents(events) {
       typeof occurredAt !== 'string' ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(occurredAt) ||
       !Number.isFinite(Date.parse(occurredAt)) ||
+      !isValidCalendarDate(occurredAt) ||
       typeof active !== 'boolean' ||
       !Number.isFinite(durationMs)
     ) {
