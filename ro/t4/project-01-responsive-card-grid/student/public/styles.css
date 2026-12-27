@@ -8,4 +8,181 @@
   --radius: 0.75rem;
 }
 
-/* TODO: reconstruct the responsive layout described in visual-spec.md. */
+/* Modelul de dimensionare */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Aspectul general al paginii */
+body {
+  margin: 0;
+  padding: 2rem var(--space);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Centrarea conținutului */
+.site-header,
+main {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Antetul și formularul de filtrare */
+.site-header,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space);
+}
+
+.site-header {
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.filters {
+  gap: 0.75rem;
+}
+
+/* Titluri și paragrafe */
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* Controalele formularului și linkurile */
+button,
+select,
+.card a {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+select {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+button,
+.card a {
+  background-color: var(--accent);
+  color: var(--surface);
+  border-color: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.card a {
+  text-decoration: none;
+}
+
+/* Efectul la trecerea mouse-ului */
+button:hover,
+.card a:hover {
+  background-color: #104599;
+}
+
+/* Focus vizibil pentru navigarea cu tastatura */
+:focus,
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Grila pentru ecrane mici */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Elementele listei ocupă spațiul disponibil */
+.card-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* Structura fiecărui card */
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space);
+  padding: var(--space);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Reprezentarea imaginilor */
+.card-media {
+  aspect-ratio: 16 / 9;
+  background-color: #dbeafe;
+  border-radius: 0.5rem;
+}
+
+/* Culori diferite pentru imaginile produselor */
+.card-grid > li:nth-child(2) .card-media {
+  background-color: #d1fae5;
+}
+
+.card-grid > li:nth-child(3) .card-media {
+  background-color: #ede9fe;
+}
+
+.card-grid > li:nth-child(4) .card-media {
+  background-color: #ffedd5;
+}
+
+/* Alinierea linkurilor în partea de jos */
+.card a {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Două coloane pentru ecrane medii */
+@media (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Patru coloane pentru ecrane mari */
+@media (min-width: 64rem) {
+  .card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Respectarea preferinței pentru mișcare redusă */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .card a {
+    transition: none;
+  }
+}
